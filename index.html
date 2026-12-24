@@ -3,169 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b132b" />
-  <title>CugnoMeteo AI — Floridia</title>
+  <meta name="theme-color" content="#0b1324" />
+  <title>CugnoMeteo AI — Stazione & Allerte Sicilia Sud-Orientale</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #0b132b; --surface: #1c2541; --surface2: #2b3863;
-      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
-      --warm: #fbbf24; --success: #34d399;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg: #0b1324; --surface: #131f38; --surface2: #1c2d4f;
+      --text: #f8fafc; --muted: #93c5fd; --accent: #38bdf8;
+      --gold: #fbbf24; --success: #34d399; --danger: #fb7185;
+      --border: rgba(56, 189, 248, 0.22);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #0b132b 0%, #111d3a 100%);
-      color: var(--text); min-height: 100vh; padding-bottom: 28px; line-height: 1.45;
+      background: linear-gradient(180deg, #0b1324 0%, #0f1b33 100%);
+      color: var(--text); padding-bottom: 36px; line-height: 1.45;
     }
     header {
-      position: sticky; top: 0; z-index: 20; background: rgba(11, 19, 43, 0.92);
+      position: sticky; top: 0; z-index: 20; background: rgba(11, 19, 36, 0.95);
       backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
-      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
-    .loc-tag { font-size: 0.75rem; color: var(--accent); font-weight: 600; display: block; }
+    .brand { font-weight: 800; font-size: 1.06rem; }
+    .sub-brand { display: block; font-size: 0.73rem; color: var(--accent); font-weight: 600; }
+    .hdr-actions { display: flex; gap: 8px; }
     .btn-icon {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+      border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; cursor: pointer; font-weight: 700; text-decoration: none;
     }
     .btn-icon.ok { border-color: var(--success); color: var(--success); }
-    main { padding: 16px; max-width: 640px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(135deg, #1c2541, #24335c);
-      border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between;
+    main { padding: 14px; max-width: 680px; margin: 0 auto; }
+    .loc-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
     }
-    .temp-big { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -1px; }
-    .weather-desc { font-size: 1rem; color: var(--accent); font-weight: 600; margin-top: 6px; }
-    .feels { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
-    .hero-ico { font-size: 3.6rem; }
-    .grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    .loc-btn {
+      background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 4px; font-size: 0.73rem; font-weight: 700; cursor: pointer;
     }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+    .loc-btn.active { background: var(--surface2); color: var(--gold); border-color: var(--gold); }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 13px;
     }
-    h3 { margin: 0 0 10px; font-size: 1rem; }
-    .hourly-row {
-      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
-    }
-    .hour-pill {
-      min-width: 68px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 8px; text-align: center; font-size: 0.82rem;
-    }
-    .daily-item {
+    .hero {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+      background: linear-gradient(135deg, #131f38 0%, #192b4d 100%);
     }
-    .daily-item:last-child { border-bottom: none; }
-    .btn-primary {
-      width: 100%; padding: 13px; border: none; border-radius: 12px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #0b132b; font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    .temp-big { font-size: 3.3rem; font-weight: 800; line-height: 1; }
+    .cond-txt { color: var(--accent); font-weight: 700; font-size: 1rem; margin-top: 6px; }
+    .feels-txt { color: #cbd5e1; font-size: 0.8rem; margin-top: 3px; }
+    .hero-ico { font-size: 3.5rem; }
+    .alert-banner {
+      border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;
     }
-    .btn-primary:disabled { opacity: 0.6; }
-    .ai-box {
-      margin-top: 12px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 0.92rem; display: none;
+    .lvl-green { background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+    .lvl-yellow { background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a; }
+    .lvl-orange { background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(249, 115, 22, 0.5); color: #fed7aa; }
+    .lvl-red { background: rgba(251, 113, 133, 0.2); border: 1px solid rgba(251, 113, 133, 0.55); color: #fecdd3; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 13px; }
+    .metric {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px 14px;
     }
+    .metric-lbl { font-size: 0.75rem; color: #94a3b8; font-weight: 600; }
+    .metric-val { font-size: 1.12rem; font-weight: 800; margin-top: 3px; }
+    .sec-head { font-weight: 800; font-size: 0.96rem; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; font-family: inherit;
+      min-height: 68px; resize: vertical; margin-bottom: 8px;
+    }
+    .file-row {
+      background: var(--bg); border: 1px dashed var(--accent); border-radius: 11px;
+      padding: 9px 11px; margin-bottom: 9px; font-size: 0.82rem; color: var(--muted);
+    }
+    .file-row input[type="file"] { width: 100%; color: var(--text); margin-top: 4px; font-size: 0.85rem; }
+    .btn-ai {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      color: #081224; font-weight: 800; font-size: 0.93rem; cursor: pointer;
+    }
+    .btn-warn {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #1c1003; font-weight: 800; font-size: 0.93rem; cursor: pointer;
+    }
+    .btn-ai:disabled, .btn-warn:disabled { opacity: 0.55; }
+    .ai-out {
+      margin-top: 10px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font-size: 0.88rem; white-space: pre-wrap; display: none;
+    }
+    canvas#temp-chart { width: 100%; height: 74px; display: block; margin-bottom: 10px; }
+    .hourly-row {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .h-pill {
+      min-width: 68px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 13px; padding: 9px 6px; text-align: center; flex-shrink: 0;
+    }
+    .h-time { font-size: 0.74rem; color: #94a3b8; font-weight: 700; }
+    .h-ico { font-size: 1.35rem; margin: 5px 0; }
+    .h-temp { font-weight: 800; font-size: 0.95rem; }
+    .h-pop { font-size: 0.72rem; color: var(--accent); margin-top: 2px; font-weight: 700; }
+    .day-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); font-size: 0.88rem;
+    }
+    .day-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .day-name { font-weight: 700; }
+    .day-desc { color: #94a3b8; font-weight: 500; }
+    .day-temps { font-weight: 800; }
+    .day-temps span { color: #94a3b8; font-weight: 600; }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; }
-    input {
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 400px; }
+    .modal input {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; font-size: 0.95rem; margin: 10px 0 12px;
+      border-radius: 12px; padding: 11px; font-size: 0.94rem; margin: 10px 0;
     }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <div class="brand">🌦️ CugnoMeteo AI</div>
-      <span class="loc-tag">📍 Cugno di Canne • Floridia (SR)</span>
+      <div class="brand">🌤️ CugnoMeteo AI</div>
+      <span class="sub-brand" id="loc-subtitle">📍 Cugno di Canne • Floridia (SR)</span>
     </div>
-    <div style="display:flex;gap:6px;">
-      <button class="btn-icon" onclick="loadWeather()">↻</button>
-      <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ API</button>
+    <div class="hdr-actions">
+      <button class="btn-icon" onclick="loadAllWeather()">↻</button>
+      <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ AI</button>
     </div>
   </header>
 
   <main>
-    <div class="hero">
+    <div class="loc-bar">
+      <button class="loc-btn active" onclick="selectLoc(37.068, 15.138, 'Cugno di Canne • Floridia (SR)', this)">Cugno di Canne</button>
+      <button class="loc-btn" onclick="selectLoc(37.082, 15.152, 'Floridia Centro (SR)', this)">Floridia</button>
+      <button class="loc-btn" onclick="selectLoc(37.060, 15.293, 'Siracusa • Ortigia (SR)', this)">Siracusa</button>
+      <button class="loc-btn" onclick="selectLoc(37.033, 15.063, 'Canicattini Bagni (SR)', this)">Canicattini</button>
+    </div>
+
+    <div class="card hero">
       <div>
         <div class="temp-big" id="cur-temp">--°</div>
-        <div class="weather-desc" id="cur-desc">Caricamento dati...</div>
-        <div class="feels" id="cur-feels">Percepita --° • Aggiornamento live</div>
+        <div class="cond-txt" id="cur-cond">Caricamento...</div>
+        <div class="feels-txt" id="cur-feels">Percepita --° • Agg. --:--</div>
       </div>
       <div class="hero-ico" id="cur-ico">⛅</div>
     </div>
 
-    <div class="grid">
-      <div class="stat"><div class="stat-label">💧 Umidità</div><div class="stat-val" id="cur-hum">--%</div></div>
-      <div class="stat"><div class="stat-label">💨 Vento / Raffiche</div><div class="stat-val" id="cur-wind">-- km/h</div></div>
-      <div class="stat"><div class="stat-label">🌧️ Pioggia</div><div class="stat-val" id="cur-rain">-- mm</div></div>
-      <div class="stat"><div class="stat-label">🍃 Aria (PM2.5 / UV)</div><div class="stat-val" id="cur-air">--</div></div>
+    <div class="grid2">
+      <div class="metric">
+        <div class="metric-lbl">💧 Umidità / Rugiada</div>
+        <div class="metric-val" id="m-hum">--%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">💨 Vento / Raffiche</div>
+        <div class="metric-val" id="m-wind">-- km/h</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">🧭 Pressione / Pioggia</div>
+        <div class="metric-val" id="m-press">-- hPa</div>
+      </div>
+      <div class="metric">
+        <div class="metric-lbl">🍃 Aria (PM2.5 / UV)</div>
+        <div class="metric-val" id="m-air">--</div>
+      </div>
+    </div>
+
+    <!-- SEZIONE ALLERTE SICILIA SUD-ORIENTALE & VIABILITA PERCORSO -->
+    <div class="card">
+      <div class="sec-head">
+        <span>🚨 Allerte Sicilia Sud-Orientale (Zona I)</span>
+        <a id="drpc-link" class="btn-icon" target="_blank" rel="noopener">DRPC Sicilia ↗</a>
+      </div>
+
+      <div id="auto-alert-box" class="alert-banner lvl-green">Analisi criticità 48h in corso...</div>
+
+      <textarea id="bulletin-text" placeholder="Opzionale: incolla qui il testo di un avviso o bollettino della Protezione Civile (oppure lascia vuoto per analizzare i dati in diretta sul percorso Cugno di Canne - Floridia - SP 25 - Contrada Carancino - Viale Epipoli)..."></textarea>
+
+      <div class="file-row">
+        <span id="bul-img-name">📷 Oppure carica screenshot/foto di un bollettino ufficiale:</span>
+        <input id="bul-img-input" type="file" accept="image/*" onchange="handleBulletinImg(this)" />
+      </div>
+
+      <button id="route-ai-btn" class="btn-warn" onclick="analyzeRouteSafetyAI()">🚗 Analizza Viabilità Cugno di Canne ➔ Siracusa</button>
+      <div id="route-ai-out" class="ai-out"></div>
     </div>
 
     <div class="card">
-      <h3>🧠 Bollettino Locale & Consigli IA</h3>
-      <button id="ai-btn" class="btn-primary" onclick="askWeatherAI()">Analizza Meteo Cugno di Canne</button>
-      <div id="ai-out" class="ai-box"></div>
+      <div class="sec-head"><span>🧠 Bollettino Locale & Microclima</span></div>
+      <button id="ai-btn" class="btn-ai" onclick="analyzeWeatherAI()">Analizza Meteo Cugno di Canne</button>
+      <div id="ai-out" class="ai-out"></div>
     </div>
 
     <div class="card">
-      <h3>🕒 Prossime 24 ore</h3>
-      <div class="hourly-row" id="hourly-list"></div>
+      <div class="sec-head"><span>🕒 Prossime 24 ore</span></div>
+      <canvas id="temp-chart" width="600" height="80"></canvas>
+      <div id="hourly-list" class="hourly-row"></div>
     </div>
 
     <div class="card">
-      <h3>📅 Previsioni 7 giorni</h3>
+      <div class="sec-head"><span>📅 Previsioni 7 giorni</span></div>
       <div id="daily-list"></div>
     </div>
   </main>
 
   <div id="apiModal" class="modal-backdrop">
     <div class="modal">
-      <h3>⚙️ Chiave API Google Gemini</h3>
-      <p style="color:var(--muted);font-size:0.86rem;margin:0;">Inserisci la tua chiave Gemini per attivare il commento IA personalizzato (i dati meteo funzionano anche senza).</p>
+      <div class="sec-head"><span>⚙️ Chiave API Google Gemini</span></div>
       <input id="apiKeyInput" type="password" placeholder="Incolla chiave API..." />
-      <div style="display:flex;gap:8px;">
-        <button class="btn-icon" style="flex:1;" onclick="closeModal()">Chiudi</button>
-        <button class="btn-primary" style="flex:1;" onclick="saveKey()">Salva</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-icon" onclick="closeModal()">Chiudi</button>
+        <button class="btn-ai" onclick="saveKey()">Salva</button>
       </div>
     </div>
   </div>
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
   <script>
-    const LAT = 37.0752;
-    const LON = 15.1654;
     const MODEL = "gemini-3.5-flash-lite";
-    let latestSummary = "";
+    let curLat = 37.068;
+    let curLon = 15.138;
+    let curLabel = "Cugno di Canne • Floridia (SR)";
+    let weatherSnapshot = null;
+    let bulletinImgData = null;
 
-    const WMO = {
-      0: ["Sereno", "☀️"], 1: ["Prevalentemente sereno", "🌤️"], 2: ["Parzialmente nuvoloso", "⛅"],
-      3: ["Nuvoloso", "☁️"], 45: ["Nebbia", "🌫️"], 48: ["Nebbia con brina", "🌫️"],
-      51: ["Pioviggine leggera", "🌦️"], 53: ["Pioviggine", "🌦️"], 55: ["Pioviggine intensa", "🌧️"],
-      61: ["Pioggia debole", "🌦️"], 63: ["Pioggia moderata", "🌧️"], 65: ["Pioggia forte", "⛈️"],
-      80: ["Rovesci leggeri", "🌦️"], 81: ["Rovesci moderati", "🌧️"], 82: ["Rovesci violenti", "⛈️"],
-      95: ["Temporale", "⛈️"], 96: ["Temporale con grandine", "⛈️"]
-    };
+    document.getElementById("drpc-link").href = "https://www.protezionecivilesicilia" + ".it/it/22-avvisi-di-protezione-civile.asp";
 
     function updateBadge() {
       const k = localStorage.getItem("mindlab_api_key");
       const b = document.getElementById("apiBtn");
-      if (k && k.length > 10) { b.textContent = "✅ AI"; b.classList.add("ok"); }
-      else { b.textContent = "⚙️ API"; b.classList.remove("ok"); }
+      if (k && k.trim().length > 10) { b.textContent = "✅ AI"; b.classList.add("ok"); }
+      else { b.textContent = "⚙️ AI"; b.classList.remove("ok"); }
     }
     function openModal() {
       document.getElementById("apiKeyInput").value = localStorage.getItem("mindlab_api_key") || "";
@@ -177,84 +249,264 @@
       updateBadge(); closeModal();
     }
 
-    async function loadWeather() {
+    function selectLoc(lat, lon, label, btn) {
+      curLat = lat; curLon = lon; curLabel = label;
+      document.getElementById("loc-subtitle").textContent = "📍 " + label;
+      document.querySelectorAll(".loc-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("ai-out").style.display = "none";
+      loadAllWeather();
+    }
+
+    function wmoInfo(code, isDay) {
+      const night = (isDay === 0);
+      if (code === 0) return { txt: "Sereno", ico: night ? "🌙" : "☀️" };
+      if (code === 1) return { txt: "Prevalentemente sereno", ico: night ? "🌙" : "🌤️" };
+      if (code === 2) return { txt: "Parzialmente nuvoloso", ico: night ? "☁️" : "⛅" };
+      if (code === 3) return { txt: "Nuvoloso", ico: "☁️" };
+      if (code === 45 || code === 48) return { txt: "Nebbia / Foschia", ico: "🌫️" };
+      if (code >= 51 && code <= 57) return { txt: "Pioviggine", ico: "🌦️" };
+      if (code >= 61 && code <= 67) return { txt: "Pioggia", ico: "🌧️" };
+      if (code >= 80 && code <= 82) return { txt: "Rovesci leggeri", ico: "🌦️" };
+      if (code >= 95) return { txt: "Temporale", ico: "⛈️" };
+      return { txt: "Variabile", ico: night ? "🌙" : "⛅" };
+    }
+
+    function drawTempCurve(temps) {
+      const cv = document.getElementById("temp-chart");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (!temps || temps.length < 2) return;
+      const minT = Math.min.apply(null, temps) - 1;
+      const maxT = Math.max.apply(null, temps) + 1;
+      const span = Math.max(2, maxT - minT);
+      const padX = 18, padY = 16;
+      const w = cv.width - padX * 2, h = cv.height - padY * 2;
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      temps.forEach(function(t, i) {
+        const x = padX + (i / (temps.length - 1)) * w;
+        const y = padY + h - ((t - minT) / span) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      temps.forEach(function(t, i) {
+        if (i % 2 !== 0 && i !== temps.length - 1) return;
+        const x = padX + (i / (temps.length - 1)) * w;
+        const y = padY + h - ((t - minT) / span) * h;
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(Math.round(t) + "°", x, Math.max(12, y - 7));
+      });
+    }
+
+    function evaluateAlertLevel(wData, startIdx) {
+      let rain48 = 0, maxGust48 = 0, maxHourlyRain = 0, hasStorm = false;
+      const endIdx = Math.min(wData.hourly.time.length, startIdx + 48);
+      for (let i = startIdx; i < endIdx; i++) {
+        const r = (wData.hourly.precipitation && wData.hourly.precipitation[i]) ? wData.hourly.precipitation[i] : 0;
+        const g = (wData.hourly.wind_gusts_10m && wData.hourly.wind_gusts_10m[i]) ? wData.hourly.wind_gusts_10m[i] : 0;
+        const wc = wData.hourly.weather_code[i] || 0;
+        rain48 += r;
+        if (r > maxHourlyRain) maxHourlyRain = r;
+        if (g > maxGust48) maxGust48 = g;
+        if (wc >= 95) hasStorm = true;
+      }
+
+      const c = wData.current;
+      const fogRisk = (c.relative_humidity_2m >= 85 && (c.temperature_2m - c.dew_point_2m) <= 2.5);
+      const box = document.getElementById("auto-alert-box");
+      box.className = "alert-banner";
+
+      let levelName = "VERDE (Nessuna criticità meteo)";
+      if (rain48 >= 55 || maxHourlyRain >= 20 || maxGust48 >= 80) {
+        box.classList.add("lvl-red");
+        levelName = "ROSSO (Criticità Elevata)";
+        box.textContent = "🔴 LIVELLO ROSSO: Pioggia cumulata 48h " + rain48.toFixed(1) + " mm, raffiche fino a " + Math.round(maxGust48) + " km/h. Rischio allagamenti su SP 25 e Contrada Carancino.";
+      } else if (rain48 >= 30 || maxHourlyRain >= 10 || maxGust48 >= 60 || hasStorm) {
+        box.classList.add("lvl-orange");
+        levelName = "ARANCIONE (Preallarme / Temporali)";
+        box.textContent = "🟠 LIVELLO ARANCIONE: Rovesci/temporali attesi (" + rain48.toFixed(1) + " mm in 48h, raffiche " + Math.round(maxGust48) + " km/h). Prudenza su Strada Prima Cugno di Canne e SP 25.";
+      } else if (rain48 >= 10 || maxGust48 >= 42 || fogRisk) {
+        box.classList.add("lvl-yellow");
+        levelName = "GIALLO (Attenzione locale)";
+        box.textContent = "🟡 LIVELLO GIALLO: " + (fogRisk ? "Umidità elevata (" + c.relative_humidity_2m + "%) con rischio foschia/rugiada notturna. " : "") + "Pioggia stimata 48h: " + rain48.toFixed(1) + " mm, raffiche max " + Math.round(maxGust48) + " km/h.";
+      } else {
+        box.classList.add("lvl-green");
+        box.textContent = "🟢 LIVELLO VERDE: Viabilità regolare nelle prossime 48h (pioggia stimata " + rain48.toFixed(1) + " mm, raffiche max " + Math.round(maxGust48) + " km/h).";
+      }
+      return { levelName: levelName, rain48: rain48.toFixed(1), maxHourlyRain: maxHourlyRain.toFixed(1), maxGust48: Math.round(maxGust48), hasStorm: hasStorm, fogRisk: fogRisk };
+    }
+
+    async function loadAllWeather() {
       try {
-        const wDomain = "api.open-" + "meteo.com";
-        const aDomain = "air-quality-api.open-" + "meteo.com";
-        const wUrl = "https://" + wDomain + "/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,uv_index&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome";
-        const aUrl = "https://" + aDomain + "/v1/air-quality?latitude=" + LAT + "&longitude=" + LON + "&current=pm2_5,pm10";
-        const [wRes, aRes] = await Promise.all([fetch(wUrl), fetch(aUrl)]);
-        const w = await wRes.json();
-        const a = await aRes.json();
+        const meteoHost = "api.open-meteo" + ".com";
+        const airHost = "air-quality-api.open-meteo" + ".com";
+        const wUrl = "https://" + meteoHost + "/v1/forecast?latitude=" + curLat + "&longitude=" + curLon +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_gusts_10m,dew_point_2m" +
+          "&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_gusts_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max&timezone=Europe%2FRome";
+        const aUrl = "https://" + airHost + "/v1/air-quality?latitude=" + curLat + "&longitude=" + curLon + "&current=pm2_5";
 
-        const c = w.current;
-        const [desc, ico] = WMO[c.weather_code] || ["Variabile", "⛅"];
+        const resAll = await Promise.all([fetch(wUrl), fetch(aUrl)]);
+        const wData = await resAll[0].json();
+        const aData = await resAll[1].json();
+
+        const c = wData.current;
+        const info = wmoInfo(c.weather_code, c.is_day);
+        const nowTime = new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+
         document.getElementById("cur-temp").textContent = Math.round(c.temperature_2m) + "°";
-        document.getElementById("cur-desc").textContent = desc;
-        document.getElementById("cur-feels").textContent = `Percepita ${Math.round(c.apparent_temperature)}° • Agg. ${c.time.split("T")[1]}`;
-        document.getElementById("cur-ico").textContent = ico;
-        document.getElementById("cur-hum").textContent = c.relative_humidity_2m + "%";
-        document.getElementById("cur-wind").textContent = `${Math.round(c.wind_speed_10m)} / ${Math.round(c.wind_gusts_10m)} km/h`;
-        document.getElementById("cur-rain").textContent = c.precipitation + " mm";
-        const pm25 = a.current?.pm2_5 ?? "--";
-        document.getElementById("cur-air").textContent = `${pm25} µg • UV ${c.uv_index}`;
+        document.getElementById("cur-cond").textContent = info.txt;
+        document.getElementById("cur-feels").textContent = "Percepita " + Math.round(c.apparent_temperature) + "° • Agg. " + nowTime;
+        document.getElementById("cur-ico").textContent = info.ico;
 
-        const nowIdx = w.hourly.time.findIndex(t => t >= c.time);
-        const start = nowIdx >= 0 ? nowIdx : 0;
-        let hHtml = "";
-        for (let i = start; i < Math.min(start + 24, w.hourly.time.length); i += 2) {
-          const hh = w.hourly.time[i].split("T")[1].slice(0, 5);
-          const [, hIco] = WMO[w.hourly.weather_code[i]] || ["", "⛅"];
-          const prob = w.hourly.precipitation_probability[i];
-          hHtml += `<div class="hour-pill"><div style="color:var(--muted)">${hh}</div><div style="font-size:1.3rem;margin:4px 0">${hIco}</div><div style="font-weight:700">${Math.round(w.hourly.temperature_2m[i])}°</div><div style="color:var(--accent);font-size:0.74rem">💧${prob}%</div></div>`;
-        }
-        document.getElementById("hourly-list").innerHTML = hHtml;
+        const dew = Math.round(c.dew_point_2m);
+        document.getElementById("m-hum").textContent = c.relative_humidity_2m + "% • " + dew + "°";
+        document.getElementById("m-wind").textContent = Math.round(c.wind_speed_10m) + " / " + Math.round(c.wind_gusts_10m) + " km/h";
+        document.getElementById("m-press").textContent = Math.round(c.surface_pressure) + " hPa • " + c.precipitation + " mm";
+        const pm25 = (aData.current && aData.current.pm2_5 != null) ? aData.current.pm2_5.toFixed(1) : "--";
+        const uvNow = (wData.daily && wData.daily.uv_index_max) ? Math.round(wData.daily.uv_index_max[0]) : 0;
+        document.getElementById("m-air").textContent = pm25 + " µg • UV " + (c.is_day ? uvNow : 0);
 
-        let dHtml = "";
-        const giorni = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
-        for (let i = 0; i < w.daily.time.length; i++) {
-          const dt = new Date(w.daily.time[i] + "T12:00:00");
-          const gName = i === 0 ? "Oggi" : giorni[dt.getDay()] + " " + dt.getDate();
-          const [dDesc, dIco] = WMO[w.daily.weather_code[i]] || ["", "⛅"];
-          dHtml += `<div class="daily-item"><span><strong>${gName}</strong> • <span style="color:var(--muted)">${dDesc}</span></span><span>${dIco} <strong>${Math.round(w.daily.temperature_2m_max[i])}°</strong> / <span style="color:var(--muted)">${Math.round(w.daily.temperature_2m_min[i])}°</span></span></div>`;
+        const nowIso = c.time.slice(0, 13);
+        let startIdx = wData.hourly.time.findIndex(function(t) { return t.startsWith(nowIso); });
+        if (startIdx < 0) startIdx = 0;
+
+        const alertStats = evaluateAlertLevel(wData, startIdx);
+
+        const sliceHours = [];
+        const chartTemps = [];
+        for (let i = startIdx; i < Math.min(wData.hourly.time.length, startIdx + 24); i += 2) {
+          const tStr = wData.hourly.time[i].slice(11, 16);
+          const hTemp = wData.hourly.temperature_2m[i];
+          const hPop = wData.hourly.precipitation_probability[i] || 0;
+          const hInfo = wmoInfo(wData.hourly.weather_code[i], wData.hourly.is_day[i]);
+          chartTemps.push(hTemp);
+          sliceHours.push('<div class="h-pill"><div class="h-time">' + tStr + '</div><div class="h-ico">' + hInfo.ico + '</div><div class="h-temp">' + Math.round(hTemp) + '°</div><div class="h-pop">💧' + hPop + '%</div></div>');
         }
+        drawTempCurve(chartTemps);
+        document.getElementById("hourly-list").innerHTML = sliceHours.join("");
+
+        const daysIt = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
+        const dHtml = wData.daily.time.map(function(dStr, idx) {
+          const dt = new Date(dStr + "T12:00:00");
+          const label = idx === 0 ? "Oggi" : (daysIt[dt.getDay()] + " " + dt.getDate());
+          const dInfo = wmoInfo(wData.daily.weather_code[idx], 1);
+          const tMax = Math.round(wData.daily.temperature_2m_max[idx]);
+          const tMin = Math.round(wData.daily.temperature_2m_min[idx]);
+          const dRain = (wData.daily.precipitation_sum && wData.daily.precipitation_sum[idx] > 0.5) ? (" (" + Math.round(wData.daily.precipitation_sum[idx]) + "mm)") : "";
+          return '<div class="day-row"><div><span class="day-name">' + label + '</span> <span class="day-desc">• ' + dInfo.txt + dRain + '</span></div><div class="day-temps">' + dInfo.ico + ' ' + tMax + '° / <span>' + tMin + '°</span></div></div>';
+        }).join("");
         document.getElementById("daily-list").innerHTML = dHtml;
 
-        latestSummary = `Località: Strada Prima Cugno di Canne, Floridia (SR). Attuale: ${c.temperature_2m}°C (percepita ${c.apparent_temperature}°C), ${desc}, umidità ${c.relative_humidity_2m}%, vento ${c.wind_speed_10m} km/h (raffiche ${c.wind_gusts_10m} km/h), pioggia ${c.precipitation} mm, PM2.5 ${pm25}. Max/Min oggi: ${w.daily.temperature_2m_max[0]}°/${w.daily.temperature_2m_min[0]}°C, prob. pioggia max ${w.daily.precipitation_probability_max[0]}%. Domani: ${w.daily.temperature_2m_max[1]}°/${w.daily.temperature_2m_min[1]}°C.`;
+        weatherSnapshot = {
+          location: curLabel,
+          temp: c.temperature_2m,
+          feels: c.apparent_temperature,
+          humidity: c.relative_humidity_2m,
+          dewPoint: c.dew_point_2m,
+          pressure: c.surface_pressure,
+          wind: c.wind_speed_10m,
+          gusts: c.wind_gusts_10m,
+          rain: c.precipitation,
+          pm25: pm25,
+          cond: info.txt,
+          minTonight: Math.round(wData.daily.temperature_2m_min[0]),
+          tomorrowMax: Math.round(wData.daily.temperature_2m_max[1]),
+          tomorrowCond: wmoInfo(wData.daily.weather_code[1], 1).txt,
+          alertStats: alertStats
+        };
       } catch (e) {
-        document.getElementById("cur-desc").textContent = "Errore caricamento dati meteo";
+        document.getElementById("cur-cond").textContent = "Errore rete meteo";
       }
     }
 
-    async function askWeatherAI() {
+    function handleBulletinImg(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      document.getElementById("bul-img-name").textContent = "✅ Allegato: " + f.name;
+      const r = new FileReader();
+      r.onload = function(e) {
+        bulletinImgData = { mimeType: f.type || "image/jpeg", data: e.target.result.split(",")[1] };
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function callGemini(prompt, imgObj) {
       const key = localStorage.getItem("mindlab_api_key");
-      if (!key) { openModal(); return; }
+      if (!key) { openModal(); throw new Error("Inserisci prima la Chiave API."); }
+      const sub = "generative" + "language";
+      const host = "googleapis" + ".com";
+      const url = "https://" + sub + "." + host + "/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(key);
+      const parts = [];
+      if (imgObj) parts.push({ inline_data: { mime_type: imgObj.mimeType, data: imgObj.data } });
+      parts.push({ text: prompt });
+      const res = await fetch(url, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: parts }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.error && data.error.message) ? data.error.message : "Errore API");
+      return data.candidates[0].content.parts[0].text;
+    }
+
+    async function analyzeRouteSafetyAI() {
+      if (!weatherSnapshot) return;
+      const btn = document.getElementById("route-ai-btn");
+      const out = document.getElementById("route-ai-out");
+      const customBul = document.getElementById("bulletin-text").value.trim();
+      btn.disabled = true; btn.textContent = "Analisi tratta stradale in corso...";
+      try {
+        const s = weatherSnapshot;
+        const a = s.alertStats;
+        const prompt = "Sei un esperto di Protezione Civile e viabilita locale della Sicilia Sud-Orientale (Zona I - Siracusa/Floridia). Analizza le condizioni attuali e le prossime 48h per il percorso abituale dell'utente (21 km): Strada Prima Cugno di Canne -> Floridia -> SP 25 (direttrice Floridia-Belvedere) -> parte bassa di Contrada Carancino / Tremmilia (a ovest dell'A18) -> accessi a Siracusa verso Viale Epipoli (PTA A. Rizza) e Corso Gelone.\n\n" +
+          "DATI METEO GREZZI IN DIRETTA:\n" +
+          "Livello calcolato: " + a.levelName + " | Pioggia cumulata 48h: " + a.rain48 + " mm (picco orario " + a.maxHourlyRain + " mm/h) | Raffiche max 48h: " + a.maxGust48 + " km/h | Temporali: " + (a.hasStorm ? "SI" : "NO") + " | Umidita attuale: " + s.humidity + "% (rugiada " + s.dewPoint + "°C, rischio foschia: " + (a.fogRisk ? "SI" : "NO") + ").\n" +
+          (customBul ? ("TESTO BOLLETTINO PROTEZIONE CIVILE INCOLLATO DALL'UTENTE:\n" + customBul + "\n") : "") +
+          "\nFornisci consigli pratici e concreti di guida in 4 punti:\n1) Valutazione sintetica del bollettino e criticita su Zona I,\n2) Tratto Strada Prima Cugno di Canne - Floridia - SP 25 (drenaggio, visibilita, raffiche laterali),\n3) Tratto parte bassa Contrada Carancino / Tremmilia (punti bassi soggetti a ruscellamento/ristagni),\n4) Accesso urbano Siracusa (Viale Epipoli / Corso Gelone) ed eventuale percorso alternativo consigliato se piove forte.";
+        const reply = await callGemini(prompt, bulletinImgData);
+        out.style.display = "block";
+        out.textContent = reply;
+      } catch (e) {
+        out.style.display = "block";
+        out.textContent = "Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚗 Analizza Viabilità Cugno di Canne ➔ Siracusa";
+      }
+    }
+
+    async function analyzeWeatherAI() {
+      if (!weatherSnapshot) return;
       const btn = document.getElementById("ai-btn");
       const out = document.getElementById("ai-out");
-      btn.disabled = true; btn.textContent = "Analisi in corso...";
+      btn.disabled = true; btn.textContent = "Analisi microclima in corso...";
       try {
-        const sub = "generative" + "language";
-        const host = "googleapis" + ".com";
-        const path = "/v1beta/models/" + MODEL + ":generateContent?key=";
-        const url = "https://" + sub + "." + host + path + encodeURIComponent(key);
-        const prompt = `Sei un meteorologo locale per Cugno di Canne (Floridia, Siracusa). Sulla base di questi dati reali: "${latestSummary}", scrivi un bollettino breve, pratico e amichevole in 4 punti: 1) Come si sta adesso e nelle prossime ore, 2) Finestra migliore per uscire a camminare all'aperto, 3) Consigli pratici per casa/bucato/auto, 4) Tendenza per domani (Natale).`;
-        const res = await fetch(url, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "Errore API");
+        const s = weatherSnapshot;
+        const prompt = "Sei un meteorologo esperto del microclima della Sicilia sud-orientale (zona collinare interna di Floridia / Cugno di Canne / Siracusa). Analizza questi dati grezzi attuali per " + s.location + ": Temp " + s.temp + "°C (percepita " + s.feels + "°C), Umidita " + s.humidity + "%, Punto di rugiada " + s.dewPoint + "°C, Pressione " + s.pressure + " hPa, Vento " + s.wind + " km/h (raffiche " + s.gusts + " km/h), Pioggia " + s.rain + " mm, PM2.5 " + s.pm25 + " ug/m3, Minima stanotte " + s.minTonight + "°C, Domani " + s.tomorrowCond + " max " + s.tomorrowMax + "°C. Fornisci un bollettino locale pratico in 3 punti: 1) Evoluzione serale e notturna, 2) Comfort e abbigliamento, 3) Tendenza per domani.";
+        const reply = await callGemini(prompt, null);
         out.style.display = "block";
-        out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "Nessuna risposta.";
+        out.textContent = reply;
       } catch (e) {
-        out.style.display = "block"; out.textContent = "Errore: " + e.message;
+        out.style.display = "block";
+        out.textContent = "Errore: " + e.message;
       } finally {
-        btn.disabled = false; btn.textContent = "Analizza Meteo Cugno di Canne";
+        btn.disabled = false;
+        btn.textContent = "Analizza Meteo Cugno di Canne";
       }
     }
 
     updateBadge();
-    loadWeather();
+    loadAllWeather();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function() {});
   </script>
 </body>
 </html>
