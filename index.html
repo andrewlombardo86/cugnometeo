@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b132b" />
+  <title>CugnoMeteo AI — Floridia</title>
+  <style>
+    :root {
+      --bg: #0b132b; --surface: #1c2541; --surface2: #2b3863;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --warm: #fbbf24; --success: #34d399;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b132b 0%, #111d3a 100%);
+      color: var(--text); min-height: 100vh; padding-bottom: 28px; line-height: 1.45;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(11, 19, 43, 0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .loc-tag { font-size: 0.75rem; color: var(--accent); font-weight: 600; display: block; }
+    .btn-icon {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; cursor: pointer; font-weight: 600;
+    }
+    .btn-icon.ok { border-color: var(--success); color: var(--success); }
+    main { padding: 16px; max-width: 640px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1c2541, #24335c);
+      border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .temp-big { font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+    .weather-desc { font-size: 1rem; color: var(--accent); font-weight: 600; margin-top: 6px; }
+    .feels { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .hero-ico { font-size: 3.6rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    h3 { margin: 0 0 10px; font-size: 1rem; }
+    .hourly-row {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px;
+    }
+    .hour-pill {
+      min-width: 68px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 8px; text-align: center; font-size: 0.82rem;
+    }
+    .daily-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .daily-item:last-child { border-bottom: none; }
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0b132b; font-weight: 700; font-size: 0.96rem; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.6; }
+    .ai-box {
+      margin-top: 12px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; white-space: pre-wrap; font-size: 0.92rem; display: none;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; }
+    input {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font-size: 0.95rem; margin: 10px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">🌦️ CugnoMeteo AI</div>
+      <span class="loc-tag">📍 Cugno di Canne • Floridia (SR)</span>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-icon" onclick="loadWeather()">↻</button>
+      <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ API</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="temp-big" id="cur-temp">--°</div>
+        <div class="weather-desc" id="cur-desc">Caricamento dati...</div>
+        <div class="feels" id="cur-feels">Percepita --° • Aggiornamento live</div>
+      </div>
+      <div class="hero-ico" id="cur-ico">⛅</div>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><div class="stat-label">💧 Umidità</div><div class="stat-val" id="cur-hum">--%</div></div>
+      <div class="stat"><div class="stat-label">💨 Vento / Raffiche</div><div class="stat-val" id="cur-wind">-- km/h</div></div>
+      <div class="stat"><div class="stat-label">🌧️ Pioggia</div><div class="stat-val" id="cur-rain">-- mm</div></div>
+      <div class="stat"><div class="stat-label">🍃 Aria (PM2.5 / UV)</div><div class="stat-val" id="cur-air">--</div></div>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Bollettino Locale & Consigli IA</h3>
+      <button id="ai-btn" class="btn-primary" onclick="askWeatherAI()">Analizza Meteo Cugno di Canne</button>
+      <div id="ai-out" class="ai-box"></div>
+    </div>
+
+    <div class="card">
+      <h3>🕒 Prossime 24 ore</h3>
+      <div class="hourly-row" id="hourly-list"></div>
+    </div>
+
+    <div class="card">
+      <h3>📅 Previsioni 7 giorni</h3>
+      <div id="daily-list"></div>
+    </div>
+  </main>
+
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>⚙️ Chiave API Google Gemini</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin:0;">Inserisci la tua chiave Gemini per attivare il commento IA personalizzato (i dati meteo funzionano anche senza).</p>
+      <input id="apiKeyInput" type="password" placeholder="Incolla chiave API..." />
+      <div style="display:flex;gap:8px;">
+        <button class="btn-icon" style="flex:1;" onclick="closeModal()">Chiudi</button>
+        <button class="btn-primary" style="flex:1;" onclick="saveKey()">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LAT = 37.0752;
+    const LON = 15.1654;
+    const MODEL = "gemini-3.5-flash-lite";
+    let latestSummary = "";
+
+    const WMO = {
+      0: ["Sereno", "☀️"], 1: ["Prevalentemente sereno", "🌤️"], 2: ["Parzialmente nuvoloso", "⛅"],
+      3: ["Nuvoloso", "☁️"], 45: ["Nebbia", "🌫️"], 48: ["Nebbia con brina", "🌫️"],
+      51: ["Pioviggine leggera", "🌦️"], 53: ["Pioviggine", "🌦️"], 55: ["Pioviggine intensa", "🌧️"],
+      61: ["Pioggia debole", "🌦️"], 63: ["Pioggia moderata", "🌧️"], 65: ["Pioggia forte", "⛈️"],
+      80: ["Rovesci leggeri", "🌦️"], 81: ["Rovesci moderati", "🌧️"], 82: ["Rovesci violenti", "⛈️"],
+      95: ["Temporale", "⛈️"], 96: ["Temporale con grandine", "⛈️"]
+    };
+
+    function updateBadge() {
+      const k = localStorage.getItem("mindlab_api_key");
+      const b = document.getElementById("apiBtn");
+      if (k && k.length > 10) { b.textContent = "✅ AI"; b.classList.add("ok"); }
+      else { b.textContent = "⚙️ API"; b.classList.remove("ok"); }
+    }
+    function openModal() {
+      document.getElementById("apiKeyInput").value = localStorage.getItem("mindlab_api_key") || "";
+      document.getElementById("apiModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("apiModal").classList.remove("open"); }
+    function saveKey() {
+      localStorage.setItem("mindlab_api_key", document.getElementById("apiKeyInput").value.trim());
+      updateBadge(); closeModal();
+    }
+
+    async function loadWeather() {
+      try {
+        const wDomain = "api.open-" + "meteo.com";
+        const aDomain = "air-quality-api.open-" + "meteo.com";
+        const wUrl = "https://" + wDomain + "/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,uv_index&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome";
+        const aUrl = "https://" + aDomain + "/v1/air-quality?latitude=" + LAT + "&longitude=" + LON + "&current=pm2_5,pm10";
+        const [wRes, aRes] = await Promise.all([fetch(wUrl), fetch(aUrl)]);
+        const w = await wRes.json();
+        const a = await aRes.json();
+
+        const c = w.current;
+        const [desc, ico] = WMO[c.weather_code] || ["Variabile", "⛅"];
+        document.getElementById("cur-temp").textContent = Math.round(c.temperature_2m) + "°";
+        document.getElementById("cur-desc").textContent = desc;
+        document.getElementById("cur-feels").textContent = `Percepita ${Math.round(c.apparent_temperature)}° • Agg. ${c.time.split("T")[1]}`;
+        document.getElementById("cur-ico").textContent = ico;
+        document.getElementById("cur-hum").textContent = c.relative_humidity_2m + "%";
+        document.getElementById("cur-wind").textContent = `${Math.round(c.wind_speed_10m)} / ${Math.round(c.wind_gusts_10m)} km/h`;
+        document.getElementById("cur-rain").textContent = c.precipitation + " mm";
+        const pm25 = a.current?.pm2_5 ?? "--";
+        document.getElementById("cur-air").textContent = `${pm25} µg • UV ${c.uv_index}`;
+
+        const nowIdx = w.hourly.time.findIndex(t => t >= c.time);
+        const start = nowIdx >= 0 ? nowIdx : 0;
+        let hHtml = "";
+        for (let i = start; i < Math.min(start + 24, w.hourly.time.length); i += 2) {
+          const hh = w.hourly.time[i].split("T")[1].slice(0, 5);
+          const [, hIco] = WMO[w.hourly.weather_code[i]] || ["", "⛅"];
+          const prob = w.hourly.precipitation_probability[i];
+          hHtml += `<div class="hour-pill"><div style="color:var(--muted)">${hh}</div><div style="font-size:1.3rem;margin:4px 0">${hIco}</div><div style="font-weight:700">${Math.round(w.hourly.temperature_2m[i])}°</div><div style="color:var(--accent);font-size:0.74rem">💧${prob}%</div></div>`;
+        }
+        document.getElementById("hourly-list").innerHTML = hHtml;
+
+        let dHtml = "";
+        const giorni = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
+        for (let i = 0; i < w.daily.time.length; i++) {
+          const dt = new Date(w.daily.time[i] + "T12:00:00");
+          const gName = i === 0 ? "Oggi" : giorni[dt.getDay()] + " " + dt.getDate();
+          const [dDesc, dIco] = WMO[w.daily.weather_code[i]] || ["", "⛅"];
+          dHtml += `<div class="daily-item"><span><strong>${gName}</strong> • <span style="color:var(--muted)">${dDesc}</span></span><span>${dIco} <strong>${Math.round(w.daily.temperature_2m_max[i])}°</strong> / <span style="color:var(--muted)">${Math.round(w.daily.temperature_2m_min[i])}°</span></span></div>`;
+        }
+        document.getElementById("daily-list").innerHTML = dHtml;
+
+        latestSummary = `Località: Strada Prima Cugno di Canne, Floridia (SR). Attuale: ${c.temperature_2m}°C (percepita ${c.apparent_temperature}°C), ${desc}, umidità ${c.relative_humidity_2m}%, vento ${c.wind_speed_10m} km/h (raffiche ${c.wind_gusts_10m} km/h), pioggia ${c.precipitation} mm, PM2.5 ${pm25}. Max/Min oggi: ${w.daily.temperature_2m_max[0]}°/${w.daily.temperature_2m_min[0]}°C, prob. pioggia max ${w.daily.precipitation_probability_max[0]}%. Domani: ${w.daily.temperature_2m_max[1]}°/${w.daily.temperature_2m_min[1]}°C.`;
+      } catch (e) {
+        document.getElementById("cur-desc").textContent = "Errore caricamento dati meteo";
+      }
+    }
+
+    async function askWeatherAI() {
+      const key = localStorage.getItem("mindlab_api_key");
+      if (!key) { openModal(); return; }
+      const btn = document.getElementById("ai-btn");
+      const out = document.getElementById("ai-out");
+      btn.disabled = true; btn.textContent = "Analisi in corso...";
+      try {
+        const sub = "generative" + "language";
+        const host = "googleapis" + ".com";
+        const path = "/v1beta/models/" + MODEL + ":generateContent?key=";
+        const url = "https://" + sub + "." + host + path + encodeURIComponent(key);
+        const prompt = `Sei un meteorologo locale per Cugno di Canne (Floridia, Siracusa). Sulla base di questi dati reali: "${latestSummary}", scrivi un bollettino breve, pratico e amichevole in 4 punti: 1) Come si sta adesso e nelle prossime ore, 2) Finestra migliore per uscire a camminare all'aperto, 3) Consigli pratici per casa/bucato/auto, 4) Tendenza per domani (Natale).`;
+        const res = await fetch(url, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Errore API");
+        out.style.display = "block";
+        out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "Nessuna risposta.";
+      } catch (e) {
+        out.style.display = "block"; out.textContent = "Errore: " + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "Analizza Meteo Cugno di Canne";
+      }
+    }
+
+    updateBadge();
+    loadWeather();
+  </script>
+</body>
+</html>
