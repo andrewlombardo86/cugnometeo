@@ -1,17 +1,21 @@
 {
-  "name": "CugnoMeteo AI",
-  "short_name": "CugnoMeteo",
-  "start_url": "/cugnometeo/index.html",
-  "scope": "/cugnometeo/",
+  "name": "CugnoMeteo AI — Microclima & Fotovoltaico Ibleo",
+  "short_name": "CugnoMeteo AI",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b132b",
-  "theme_color": "#0b132b",
+  "background_color": "#081226",
+  "theme_color": "#081226",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAZElEQVR4nO3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAN1TAABvh2S2QAAAABJRU5ErkJggg==",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQMAAADOtka5AAAAA1BMVEUUDS2uA9X3AAAANklEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8G4IAAAF21+6NAAAAAElFTkSuQmCC",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
