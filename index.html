@@ -26,7 +26,7 @@
     }
     .brand { font-weight: 800; font-size: 1.08rem; }
     .brand span { color: var(--accent); }
-    .sub-brand { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .sub-brand { display: block; font-size: 0.71rem; color: var(--muted); font-weight: 600; }
     .btn-icon {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
@@ -91,7 +91,7 @@
     .file-box {
       border: 1.5px dashed var(--gold); border-radius: 12px; padding: 11px;
       text-align: center; background: rgba(251, 191, 36, 0.06); margin-bottom: 10px;
-      font-size: 0.82rem; cursor: pointer;
+      font-size: 0.82rem; cursor: pointer; display: block;
     }
     input[type="password"] {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
@@ -109,7 +109,7 @@
   <header>
     <div>
       <div class="brand">🌤️ Cugno<span>Meteo AI</span></div>
-      <span class="sub-brand">Cugno di Canne &amp; Cava Spampinato (Floridia, SR)</span>
+      <span class="sub-brand">37°05'14"N 15°05'45"E • 256 m s.l.m. (Cava Cirino / Spampinato)</span>
     </div>
     <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ API Key</button>
   </header>
@@ -133,7 +133,7 @@
 
     <!-- 2. METEO ATTUALE E BOLLETTINO SPECIALISTICO -->
     <div class="card">
-      <h2>🌡️ Condizioni Attuali &amp; Microclima Vallata</h2>
+      <h2>🌡️ Condizioni Attuali (Quota 256 m) &amp; Microclima</h2>
       <div class="now-grid">
         <div class="stat-box"><div class="stat-val" id="w-temp">--°C</div><div class="stat-lbl">Temperatura</div></div>
         <div class="stat-box"><div class="stat-val" id="w-hum">--%</div><div class="stat-lbl">Umidità</div></div>
@@ -147,7 +147,7 @@
     <!-- 3. BOLLETTINO ENERGIA CASA -->
     <div class="card">
       <h2>⚡ Bollettino Energia Casa (Deye + V-TAC)</h2>
-      <p class="sub">Carica uno screenshot di <strong>Solarman</strong> per incrociare la carica della batteria con l'irraggiamento solare previsto oggi e domani.</p>
+      <p class="sub">Carica uno screenshot di <strong>Solarman</strong> per incrociare la carica della batteria con l'irraggiamento solare previsto a 256 m s.l.m.</p>
       <label class="file-box" for="solar-file">
         📸 <span id="file-lbl">Tocca per caricare screenshot Solarman (opzionale)</span>
         <input id="solar-file" type="file" accept="image/*" style="display:none;" onchange="handleImg(this)" />
@@ -171,7 +171,8 @@
 
   <script>
     const MODEL = "gemini-3.5-flash-lite";
-    const LAT = 37.0680, LON = 15.1380;
+    // Coordinate GPS esatte della tua proprietà a Cugno di Canne (37°05'14.05"N 15°05'45.15"E, quota 255.86 m)
+    const LAT = 37.087236, LON = 15.095875, ELEV = 256;
     let weatherCache = null;
     let solarImgBase64 = null, solarImgMime = null;
 
@@ -196,7 +197,7 @@
       "1-1": "Maria Santissima Madre di Dio (Capodanno)", "1-2": "Santi Basilio Magno e Gregorio Nazianzeno",
       "1-6": "Epifania del Signore", "1-17": "Sant'Antonio Abate", "1-20": "San Sebastiano Martire",
       "2-2": "Presentazione del Signore (Candelora)", "2-3": "San Biagio", "2-5": "Sant'Agata",
-      "2-14": "San Valentino", "3-19": "San Giuseppe", "3-25": "Annunciazione del Signore",
+      "2-14": "San Valentino", "3-19": "San Giuseppe (Patrono di Floridia)", "3-25": "Annunciazione del Signore",
       "4-23": "San Giorgio", "4-25": "San Marco Evangelista", "5-1": "San Giuseppe Lavoratore",
       "5-13": "Beata Vergine di Fatima", "5-22": "Santa Rita da Cascia", "6-13": "Sant'Antonio di Padova",
       "6-24": "Natività di San Giovanni Battista", "6-29": "Santi Pietro e Paolo",
@@ -213,7 +214,7 @@
       "«Cchiù scuru di mezzanotti nun pò fari.» — Dopo il punto più freddo o buio, il tempo torna sempre a schiarire.",
       "«Quannu la luna havi lu circu, o ventu o acqua porta.» — L'alone attorno alla luna annuncia umidità in quota.",
       "«Russu di sira, bon tempu si spera; russu di matina, l'acqua è vicina.»",
-      "«Acqua di 'nvernu, pane ppi tuttu l'annu.» — Le piogge invernali dissetano ulivi e agrumeti degli Iblei.",
+      "«Acqua di 'nvernu, pani ppi tuttu l'annu.» — Le piogge invernali dissetano ulivi e agrumeti degli Iblei.",
       "«Sutta la nivi pani, sutta l'acqua fami.» — Il freddo asciutto tempra la terra, l'eccesso d'acqua la dilava.",
       "«A Santa Lucia lu jornu allonga quantu un passu di gaddina.»",
       "«Ventu di sciroccu, acqua a lu toccu.» — Lo scirocco dal mare porta presto nuvole e umidità."
@@ -253,10 +254,10 @@
       document.getElementById("alm-proverb").textContent = "📜 Saggezza contadina: " + PROVERBS[dayOfYear % PROVERBS.length];
     }
 
-    // --- METEO REALE OPEN-METEO ---
+    // --- METEO REALE OPEN-METEO TARATO A 256 M S.L.M. ---
     async function loadWeather() {
       const omHost = "api.open-meteo" + ".com";
-      const url = "https://" + omHost + "/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+      const url = "https://" + omHost + "/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&elevation=" + ELEV +
         "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,surface_pressure,dew_point_2m" +
         "&hourly=shortwave_radiation,temperature_2m&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=4";
       const res = await fetch(url);
@@ -268,7 +269,6 @@
       document.getElementById("w-hum").textContent = c.relative_humidity_2m + "%";
       document.getElementById("w-wind").textContent = c.wind_speed_10m.toFixed(1) + " km/h";
 
-      // Alba, Tramonto e durata luce nell'Almanacco
       if (data.daily && data.daily.sunrise && data.daily.sunrise[0]) {
         const sr = new Date(data.daily.sunrise[0]);
         const ss = new Date(data.daily.sunset[0]);
@@ -279,7 +279,6 @@
         document.getElementById("alm-daylen").textContent = Math.floor(diffMin / 60) + "h " + (diffMin % 60) + "m";
       }
 
-      // Previsioni 4 giorni
       const fRow = document.getElementById("forecast-row");
       fRow.innerHTML = data.daily.time.map(function(dStr, i) {
         const d = new Date(dStr);
@@ -322,11 +321,11 @@
       btn.disabled = true; btn.textContent = "⏳ Analisi microclima in corso...";
       try {
         const c = weatherCache.current;
-        const prompt = "Sei il meteorologo specialistico di Cugno di Canne e Cava Spampinato (Floridia, SR). Dati attuali: " +
+        const prompt = "Sei il meteorologo specialistico del pianoro di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., stretto tra Cava Culatrello Cirino a nord e Cava Spampinato a sud, tra Floridia e Solarino). Dati attuali a 256 m: " +
           c.temperature_2m + "°C, percepita " + c.apparent_temperature + "°C, umidità " + c.relative_humidity_2m +
           "%, punto di rugiada " + c.dew_point_2m + "°C, vento " + c.wind_speed_10m + " km/h, pressione " + c.surface_pressure + " hPa.\n" +
           "Scrivi un bollettino chiaro e professionale in italiano usando ### per i 3 titoli:\n" +
-          "### 1. Evoluzione Termica e Rischio Umidità / Rugiada\n" +
+          "### 1. Evoluzione Termica e Rischio Umidità / Rugiada tra Cava Cirino e Spampinato\n" +
           "### 2. Comfort e Abbigliamento Consigliato\n" +
           "### 3. Tendenza Prossime 24 Ore";
         const txt = await callGemini([{ text: prompt }]);
@@ -361,8 +360,8 @@
           return t.slice(11, 16) + ": " + weatherCache.hourly.shortwave_radiation[i] + " W/m²";
         }).filter(function(_, idx) { return idx % 2 === 0; }).join(", ");
 
-        const prompt = "Sei l'esperto energetico dell'impianto fotovoltaico di Cugno di Canne (inverter ibrido Deye + batteria LiFePO4 V-TAC da 10 kWh con soglia minima al 15%).\n" +
-          "Irraggiamento solare previsto prossime ore (W/m²): " + radSample + ".\n" +
+        const prompt = "Sei l'esperto energetico dell'impianto fotovoltaico di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., inverter ibrido Deye + batteria LiFePO4 V-TAC da 10 kWh con soglia minima al 15%).\n" +
+          "Irraggiamento solare previsto prossime ore a 256 m (W/m²): " + radSample + ".\n" +
           (solarImgBase64 ? "Analizza anche i valori reali visibili nello screenshot Solarman allegato (carica batteria %, produzione W, consumo casa kW).\n" : "") +
           "Redigi un piano operativo in italiano usando ### per i titoli:\n" +
           "### 1. Stato Attuale Impianto e Batteria\n" +
