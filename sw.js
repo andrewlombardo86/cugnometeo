@@ -1,1 +1,1 @@
-const CACHE = "cugno-meteo-v4";
+const CACHE = "cugno-meteo-v5";
