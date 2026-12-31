@@ -17,7 +17,7 @@
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(180deg, #0b132b 0%, #101d42 100%);
-      color: var(--text); padding-bottom: 40px; line-height: 1.55;
+      color: var(--text); padding-bottom: 42px; line-height: 1.55;
     }
     header {
       position: sticky; top: 0; z-index: 20; background: rgba(11, 19, 43, 0.96);
@@ -39,6 +39,10 @@
     }
     h2 { margin: 0 0 6px; font-size: 1.05rem; }
     p.sub { margin: 0 0 10px; color: #cbd5e1; font-size: 0.82rem; }
+    .sec-lbl {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      color: var(--muted); letter-spacing: 0.4px; margin: 10px 0 6px;
+    }
 
     /* Almanacco */
     .alm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
@@ -46,8 +50,8 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
       padding: 9px 7px; text-align: center;
     }
-    .alm-val { font-size: 0.96rem; font-weight: 800; color: var(--gold); }
-    .alm-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+    .alm-val { font-size: 0.94rem; font-weight: 800; color: var(--gold); }
+    .alm-lbl { font-size: 0.67rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
     .alm-saint {
       background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 12px; padding: 9px 12px; font-size: 0.85rem; margin-bottom: 8px;
@@ -58,20 +62,36 @@
       font-size: 0.82rem; font-style: italic; color: #fef3c7;
     }
 
-    /* Meteo attuale */
+    /* Meteo attuale & Vento Siciliano */
     .now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
     .stat-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
-      padding: 10px 8px; text-align: center;
+      padding: 10px 6px; text-align: center;
     }
-    .stat-val { font-size: 1.12rem; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+    .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); }
+    .stat-sub { font-size: 0.68rem; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .stat-lbl { font-size: 0.67rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
 
-    .forecast-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 8px 0 12px; }
+    /* Strisce scorrevoli (Oraria e 4 Giorni) */
+    .scroll-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 8px; }
+    .hour-pill {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 9px; min-width: 78px; text-align: center; flex-shrink: 0; font-size: 0.74rem;
+    }
     .day-pill {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; min-width: 84px; text-align: center; flex-shrink: 0; font-size: 0.76rem;
+      padding: 8px 10px; min-width: 86px; text-align: center; flex-shrink: 0; font-size: 0.76rem;
     }
+
+    /* Stima kWh Fotovoltaico */
+    .pv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .pv-box {
+      background: var(--bg); border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 12px; padding: 9px 10px; text-align: center;
+    }
+    .pv-val { font-size: 1.02rem; font-weight: 800; color: var(--emerald); }
+    .pv-lbl { font-size: 0.69rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+
     .btn-primary, .btn-gold {
       width: 100%; padding: 13px; border: none; border-radius: 12px;
       font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-top: 4px;
@@ -80,10 +100,19 @@
     .btn-gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1003; }
     .btn-primary:disabled, .btn-gold:disabled { opacity: 0.5; }
 
-    .ai-box {
+    .ai-wrap {
       background: var(--bg); border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px; padding: 14px; margin-top: 11px; font-size: 0.9rem; display: none;
+      border-radius: 14px; padding: 13px; margin-top: 11px; display: none;
     }
+    .ai-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .btn-tts {
+      background: var(--surface2); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 9px; padding: 6px 11px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .ai-box { font-size: 0.9rem; }
     .ai-box h3 { color: var(--gold); font-size: 0.95rem; margin: 13px 0 5px; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
     .ai-box h3:first-child { margin-top: 0; }
     .ai-box strong { color: var(--gold); }
@@ -131,29 +160,67 @@
       <div class="alm-prov" id="alm-proverb"></div>
     </div>
 
-    <!-- 2. METEO ATTUALE E BOLLETTINO SPECIALISTICO -->
+    <!-- 2. METEO ATTUALE, ORARIO E BOLLETTINO SPECIALISTICO -->
     <div class="card">
       <h2>🌡️ Condizioni Attuali (Quota 256 m) &amp; Microclima</h2>
       <div class="now-grid">
-        <div class="stat-box"><div class="stat-val" id="w-temp">--°C</div><div class="stat-lbl">Temperatura</div></div>
-        <div class="stat-box"><div class="stat-val" id="w-hum">--%</div><div class="stat-lbl">Umidità</div></div>
-        <div class="stat-box"><div class="stat-val" id="w-wind">-- km/h</div><div class="stat-lbl">Vento</div></div>
+        <div class="stat-box">
+          <div class="stat-val" id="w-temp">--°C</div>
+          <div class="stat-sub" id="w-app">Perc. --°C</div>
+          <div class="stat-lbl">Temperatura</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="w-hum">--%</div>
+          <div class="stat-sub" id="w-dew">Rugiada --°C</div>
+          <div class="stat-lbl">Umidità</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="w-wind">-- km/h</div>
+          <div class="stat-sub" id="w-wind-dir">--</div>
+          <div class="stat-lbl">Vento Locale</div>
+        </div>
       </div>
-      <div class="forecast-row" id="forecast-row"></div>
+
+      <div class="sec-lbl">🕒 Evoluzione Oraria (Prossime 18 Ore)</div>
+      <div class="scroll-row" id="hourly-row"></div>
+
+      <div class="sec-lbl">📆 Tendenza 4 Giorni</div>
+      <div class="scroll-row" id="forecast-row"></div>
+
       <button id="btn-meteo" class="btn-primary" onclick="genMeteoBulletin()">🎙️ Genera Bollettino Meteo Specialistico</button>
-      <div id="out-meteo" class="ai-box"></div>
+
+      <div id="wrap-meteo" class="ai-wrap">
+        <div class="ai-toolbar">
+          <span style="font-size:0.76rem;font-weight:800;color:var(--muted);">🎙️ Bollettino Vocale</span>
+          <button id="tts-meteo" class="btn-tts" onclick="toggleSpeak('out-meteo', 'tts-meteo')">🔊 Ascolta Bollettino</button>
+        </div>
+        <div id="out-meteo" class="ai-box"></div>
+      </div>
     </div>
 
     <!-- 3. BOLLETTINO ENERGIA CASA -->
     <div class="card">
       <h2>⚡ Bollettino Energia Casa (Deye + V-TAC)</h2>
-      <p class="sub">Carica uno screenshot di <strong>Solarman</strong> per incrociare la carica della batteria con l'irraggiamento solare previsto a 256 m s.l.m.</p>
+      <p class="sub">Stima produzione solare calcolata sull'irraggiamento a 256 m s.l.m. + analisi opzionale dello screenshot <strong>Solarman</strong>.</p>
+
+      <div class="pv-grid">
+        <div class="pv-box"><div class="pv-val" id="pv-today">~ -- kWh</div><div class="pv-lbl">☀️ Resa Stimata Oggi</div></div>
+        <div class="pv-box"><div class="pv-val" id="pv-tomorrow">~ -- kWh</div><div class="pv-lbl">🌤️ Resa Stimata Domani</div></div>
+      </div>
+
       <label class="file-box" for="solar-file">
         📸 <span id="file-lbl">Tocca per caricare screenshot Solarman (opzionale)</span>
         <input id="solar-file" type="file" accept="image/*" style="display:none;" onchange="handleImg(this)" />
       </label>
       <button id="btn-energy" class="btn-gold" onclick="genEnergyPlan()">⚡ Genera Piano Orario Consumi Casa</button>
-      <div id="out-energy" class="ai-box"></div>
+
+      <div id="wrap-energy" class="ai-wrap">
+        <div class="ai-toolbar">
+          <span style="font-size:0.76rem;font-weight:800;color:var(--gold);">⚡ Piano Energetico</span>
+          <button id="tts-energy" class="btn-tts" onclick="toggleSpeak('out-energy', 'tts-energy')">🔊 Ascolta Piano</button>
+        </div>
+        <div id="out-energy" class="ai-box"></div>
+      </div>
     </div>
   </main>
 
@@ -171,10 +238,10 @@
 
   <script>
     const MODEL = "gemini-3.5-flash-lite";
-    // Coordinate GPS esatte della tua proprietà a Cugno di Canne (37°05'14.05"N 15°05'45.15"E, quota 255.86 m)
     const LAT = 37.087236, LON = 15.095875, ELEV = 256;
     let weatherCache = null;
     let solarImgBase64 = null, solarImgMime = null;
+    let activeTtsBtnId = null;
 
     function updateBadge() {
       const k = localStorage.getItem("mindlab_api_key");
@@ -190,6 +257,33 @@
     function saveKey() {
       localStorage.setItem("mindlab_api_key", document.getElementById("apiKeyInput").value.trim());
       updateBadge(); closeModal();
+    }
+
+    // --- VENTO SICILIANO & ICONE METEO ---
+    function getSicilianWind(deg) {
+      const dirs = [
+        { name: "Tramontana", code: "N" },
+        { name: "Grecale", code: "NE" },
+        { name: "Levante", code: "E" },
+        { name: "Scirocco", code: "SE" },
+        { name: "Ostro", code: "S" },
+        { name: "Libeccio", code: "SO" },
+        { name: "Ponente", code: "O" },
+        { name: "Maestrale", code: "NO" }
+      ];
+      const idx = Math.round(((deg % 360) / 45)) % 8;
+      return dirs[idx];
+    }
+
+    function getWeatherEmoji(code, isDay) {
+      if (code === 0) return isDay ? "☀️" : "🌙";
+      if (code <= 2) return isDay ? "🌤️" : "☁️";
+      if (code === 3) return "☁️";
+      if (code >= 45 && code <= 48) return "🌫️";
+      if (code >= 51 && code <= 67) return "🌧️";
+      if (code >= 80 && code <= 82) return "🌦️";
+      if (code >= 95) return "⛈️";
+      return "⛅";
     }
 
     // --- ALMANACCO ASTRONOMICO & POPOLARE ---
@@ -258,16 +352,21 @@
     async function loadWeather() {
       const omHost = "api.open-meteo" + ".com";
       const url = "https://" + omHost + "/v1/forecast?latitude=" + LAT + "&longitude=" + LON + "&elevation=" + ELEV +
-        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,surface_pressure,dew_point_2m" +
-        "&hourly=shortwave_radiation,temperature_2m&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=4";
+        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,surface_pressure,dew_point_2m,weather_code,is_day" +
+        "&hourly=temperature_2m,apparent_temperature,wind_speed_10m,shortwave_radiation,weather_code,is_day" +
+        "&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max,shortwave_radiation_sum&timezone=Europe%2FRome&forecast_days=4";
       const res = await fetch(url);
       const data = await res.json();
       weatherCache = data;
 
       const c = data.current;
+      const windInfo = getSicilianWind(c.wind_direction_10m);
       document.getElementById("w-temp").textContent = c.temperature_2m.toFixed(1) + "°C";
+      document.getElementById("w-app").textContent = "Perc. " + c.apparent_temperature.toFixed(1) + "°C";
       document.getElementById("w-hum").textContent = c.relative_humidity_2m + "%";
+      document.getElementById("w-dew").textContent = "Rugiada " + c.dew_point_2m.toFixed(1) + "°C";
       document.getElementById("w-wind").textContent = c.wind_speed_10m.toFixed(1) + " km/h";
+      document.getElementById("w-wind-dir").textContent = windInfo.name + " (" + windInfo.code + ")";
 
       if (data.daily && data.daily.sunrise && data.daily.sunrise[0]) {
         const sr = new Date(data.daily.sunrise[0]);
@@ -279,15 +378,48 @@
         document.getElementById("alm-daylen").textContent = Math.floor(diffMin / 60) + "h " + (diffMin % 60) + "m";
       }
 
+      // Striscia Oraria (prossime 18 ore a partire dall'ora corrente)
+      const nowIsoHour = new Date().toISOString().slice(0, 13);
+      let startIdx = data.hourly.time.findIndex(function(t) { return t >= nowIsoHour; });
+      if (startIdx < 0) startIdx = 0;
+
+      const hRow = document.getElementById("hourly-row");
+      const hCards = [];
+      for (let i = startIdx; i < Math.min(startIdx + 18, data.hourly.time.length); i++) {
+        const hh = data.hourly.time[i].slice(11, 16);
+        const ico = getWeatherEmoji(data.hourly.weather_code[i], data.hourly.is_day[i]);
+        const tReal = Math.round(data.hourly.temperature_2m[i]);
+        const tApp = Math.round(data.hourly.apparent_temperature[i]);
+        const wSpd = Math.round(data.hourly.wind_speed_10m[i]);
+        hCards.push(
+          '<div class="hour-pill">' +
+            '<strong>' + hh + '</strong><br>' +
+            '<span style="font-size:1.1rem;">' + ico + '</span><br>' +
+            '<span style="color:#38bdf8;font-weight:800;">' + tReal + '°</span> <span style="color:#fbbf24;font-size:0.68rem;">(P.' + tApp + '°)</span><br>' +
+            '<span style="font-size:0.65rem;color:#94a3b8;">💨 ' + wSpd + ' km/h</span>' +
+          '</div>'
+        );
+      }
+      hRow.innerHTML = hCards.join("");
+
+      // Previsioni 4 giorni
       const fRow = document.getElementById("forecast-row");
       fRow.innerHTML = data.daily.time.map(function(dStr, i) {
         const d = new Date(dStr);
         const name = i === 0 ? "Oggi" : d.toLocaleDateString("it-IT", { weekday: "short", day: "numeric" });
         return '<div class="day-pill"><strong>' + name + '</strong><br>' +
-          '<span style="color:#fbbf24;">' + Math.round(data.daily.temperature_2m_max[i]) + '°</span> / ' +
+          '<span style="color:#fbbf24;font-weight:800;">' + Math.round(data.daily.temperature_2m_max[i]) + '°</span> / ' +
           '<span style="color:#93c5fd;">' + Math.round(data.daily.temperature_2m_min[i]) + '°</span><br>' +
           '<span style="font-size:0.68rem;color:#cbd5e1;">💧 ' + data.daily.precipitation_probability_max[i] + '%</span></div>';
       }).join("");
+
+      // Stima kWh Fotovoltaico (tarata su MJ/m² giornalieri: ~15 MJ/m² in pieno sole invernale = ~14.1 kWh)
+      if (data.daily.shortwave_radiation_sum) {
+        const kwh0 = (data.daily.shortwave_radiation_sum[0] * 0.94).toFixed(1);
+        const kwh1 = (data.daily.shortwave_radiation_sum[1] * 0.94).toFixed(1);
+        document.getElementById("pv-today").textContent = "~ " + kwh0 + " kWh";
+        document.getElementById("pv-tomorrow").textContent = "~ " + kwh1 + " kWh";
+      }
     }
 
     function formatHTML(raw) {
@@ -296,7 +428,30 @@
         .replace(/^###\s*(.+)$/gm, "<h3>$1</h3>")
         .replace(/^##\s*(.+)$/gm, "<h3>$1</h3>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
         .replace(/\n/g, "<br>");
+    }
+
+    // --- LETTURA VOCALE (SINTESI VOCALE ITALIANA NATIVA) ---
+    function toggleSpeak(boxId, btnId) {
+      if (!("speechSynthesis" in window)) return alert("Sintesi vocale non supportata su questo browser.");
+      const btn = document.getElementById(btnId);
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (activeTtsBtnId) document.getElementById(activeTtsBtnId).textContent = "🔊 Ascolta";
+        if (activeTtsBtnId === btnId) { activeTtsBtnId = null; return; }
+      }
+      const text = document.getElementById(boxId).innerText;
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = "it-IT";
+      utt.rate = 1.02;
+      utt.onend = function() {
+        btn.textContent = "🔊 Ascolta";
+        activeTtsBtnId = null;
+      };
+      activeTtsBtnId = btnId;
+      btn.textContent = "⏹️ Stop Audio";
+      window.speechSynthesis.speak(utt);
     }
 
     async function callGemini(parts) {
@@ -314,22 +469,37 @@
       return data.candidates[0].content.parts[0].text;
     }
 
+    function getGreetingByHour() {
+      const h = new Date().getHours();
+      if (h < 13) return "Buongiorno";
+      if (h < 18) return "Buon pomeriggio";
+      return "Buonasera";
+    }
+
     async function genMeteoBulletin() {
       if (!weatherCache) return;
       const btn = document.getElementById("btn-meteo");
+      const wrap = document.getElementById("wrap-meteo");
       const out = document.getElementById("out-meteo");
       btn.disabled = true; btn.textContent = "⏳ Analisi microclima in corso...";
       try {
         const c = weatherCache.current;
-        const prompt = "Sei il meteorologo specialistico del pianoro di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., stretto tra Cava Culatrello Cirino a nord e Cava Spampinato a sud, tra Floridia e Solarino). Dati attuali a 256 m: " +
-          c.temperature_2m + "°C, percepita " + c.apparent_temperature + "°C, umidità " + c.relative_humidity_2m +
-          "%, punto di rugiada " + c.dew_point_2m + "°C, vento " + c.wind_speed_10m + " km/h, pressione " + c.surface_pressure + " hPa.\n" +
-          "Scrivi un bollettino chiaro e professionale in italiano usando ### per i 3 titoli:\n" +
+        const now = new Date();
+        const pad = function(n) { return String(n).padStart(2, "0"); };
+        const timeNow = pad(now.getHours()) + ":" + pad(now.getMinutes());
+        const greeting = getGreetingByHour();
+        const windInfo = getSicilianWind(c.wind_direction_10m);
+
+        const prompt = "Sei il meteorologo specialistico del pianoro di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., stretto tra Cava Culatrello Cirino a nord e Cava Spampinato a sud, tra Floridia e Solarino).\n" +
+          "ORA ATTUALE ESATTA: " + timeNow + " — Devi iniziare il bollettino ESATTAMENTE con il saluto: \"" + greeting + " da Cugno di Canne.\"\n" +
+          "Dati attuali a 256 m: " + c.temperature_2m + "°C, percepita " + c.apparent_temperature + "°C, umidità " + c.relative_humidity_2m +
+          "%, punto di rugiada " + c.dew_point_2m + "°C, vento " + c.wind_speed_10m + " km/h da " + windInfo.name + " (" + windInfo.code + "), pressione " + c.surface_pressure + " hPa.\n" +
+          "Scrivi un bollettino chiaro e professionale in italiano (non usare mai asterischi singoli per il corsivo) usando ### per i 3 titoli:\n" +
           "### 1. Evoluzione Termica e Rischio Umidità / Rugiada tra Cava Cirino e Spampinato\n" +
           "### 2. Comfort e Abbigliamento Consigliato\n" +
           "### 3. Tendenza Prossime 24 Ore";
         const txt = await callGemini([{ text: prompt }]);
-        out.style.display = "block";
+        wrap.style.display = "block";
         out.innerHTML = formatHTML(txt);
       } catch (e) {
         alert(e.message);
@@ -353,17 +523,21 @@
     async function genEnergyPlan() {
       if (!weatherCache) return;
       const btn = document.getElementById("btn-energy");
+      const wrap = document.getElementById("wrap-energy");
       const out = document.getElementById("out-energy");
       btn.disabled = true; btn.textContent = "⏳ Calcolo piano solare...";
       try {
+        const now = new Date();
+        const pad = function(n) { return String(n).padStart(2, "0"); };
+        const timeNow = pad(now.getHours()) + ":" + pad(now.getMinutes());
         const radSample = weatherCache.hourly.time.slice(0, 36).map(function(t, i) {
           return t.slice(11, 16) + ": " + weatherCache.hourly.shortwave_radiation[i] + " W/m²";
         }).filter(function(_, idx) { return idx % 2 === 0; }).join(", ");
 
-        const prompt = "Sei l'esperto energetico dell'impianto fotovoltaico di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., inverter ibrido Deye + batteria LiFePO4 V-TAC da 10 kWh con soglia minima al 15%).\n" +
+        const prompt = "Sei l'esperto energetico dell'impianto fotovoltaico di Cugno di Canne (37°05'14\"N 15°05'45\"E, quota 256 m s.l.m., inverter ibrido Deye + batteria LiFePO4 V-TAC da 10 kWh con soglia minima al 15%). Sono le " + timeNow + ".\n" +
           "Irraggiamento solare previsto prossime ore a 256 m (W/m²): " + radSample + ".\n" +
           (solarImgBase64 ? "Analizza anche i valori reali visibili nello screenshot Solarman allegato (carica batteria %, produzione W, consumo casa kW).\n" : "") +
-          "Redigi un piano operativo in italiano usando ### per i titoli:\n" +
+          "Redigi un piano operativo in italiano (non usare mai asterischi singoli) usando ### per i titoli:\n" +
           "### 1. Stato Attuale Impianto e Batteria\n" +
           "### 2. Finestre Orarie Consigliate per Elettrodomestici e Climatizzatori\n" +
           "### 3. Strategia Risparmio Serale";
@@ -372,7 +546,7 @@
         if (solarImgBase64) parts.push({ inline_data: { mime_type: solarImgMime, data: solarImgBase64 } });
 
         const txt = await callGemini(parts);
-        out.style.display = "block";
+        wrap.style.display = "block";
         out.innerHTML = formatHTML(txt);
       } catch (e) {
         alert(e.message);
